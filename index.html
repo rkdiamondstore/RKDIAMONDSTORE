@@ -1113,7 +1113,7 @@ document.getElementById('ff-paste').addEventListener('click',async()=>{
  });
  document.getElementById('lu-order').addEventListener('click',()=>{
   if(!verified||selected<0)return;
-  const message=`Hello RK DIAMOND STORE! I would like to order a Free Fire Level Up Pass.\\nPlayer UID: ${uid}\\nPackage: ${items[selected][0]}\\nPrice: ${money(items[selected][1])}`;
+  const message=`Hello RK DIAMOND STORE! I would like to order a Free Fire Level Up Pass.\nPlayer UID: ${uid}\nPackage: ${items[selected][0]}\nPrice: ${money(items[selected][1])}`;
   window.open('https://wa.me/94785298593?text='+encodeURIComponent(message),'_blank','noopener');
  });
  render();
@@ -1378,7 +1378,7 @@ let latestPrices = {};
 let pricesUnsubscribe = null;
 function renderAdminPrices(){
   const list=$("admin-price-list");
-  const groups=[...new Set(defaultPriceRows.map(x=>x.group))];
+  const groups=["Bus Life Lanka Diamonds"]; // other games are Coming Soon
   list.innerHTML=groups.map(group=>`<section><h3 class="text-sm font-black tracking-wider text-blue-300 mb-3">${group}</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${defaultPriceRows.filter(x=>x.group===group).map(row=>`<label class="rounded-xl border border-slate-700 bg-[#0a1220] p-3"><span class="block text-xs font-bold text-slate-300 mb-2">${row.name}</span><span class="flex items-center gap-2"><span class="text-slate-400 font-bold">Rs.</span><input type="number" min="0" step="0.01" data-price-key="${row.key}" class="w-full min-w-0 rounded-lg border border-slate-700 bg-[#111c2d] px-3 py-2 text-white font-bold outline-none focus:border-amber-400" value="${Number(latestPrices[row.key] ?? row.price)}"></span></label>`).join('')}</div></section>`).join('');
 }
 function applyLivePrices(data){
@@ -1751,7 +1751,7 @@ renderMode();
   busLifeGoogleLogin.classList.toggle('hidden',!!user);
   busLifeGoogleLogout.classList.toggle('hidden',!user);
   busLifeGoogleStatus.textContent=user
-   ? 'Logged in: '+(user.displayName||user.email||'Google Account')
+   ? 'Google Account එකෙන් Login වෙලා ඉන්නවා ✓'
    : 'Diamond order කිරීමට Google Account එකෙන් Login වෙන්න.';
   if(!user) resetBusLifeVerification();
  });
@@ -1773,7 +1773,7 @@ renderMode();
    return;
   }
   const uid=busLifeIdInput.value.trim();
-  if(!/^\\d{5,24}$/.test(uid)){
+  if(!/^\d{5,24}$/.test(uid)){
    resetBusLifeVerification();
    busLifeIdMessage.textContent='කරුණාකර නිවැරදි numeric Player ID එකක් ඇතුළත් කරන්න.';
    busLifeIdMessage.className='text-sm mt-3 font-semibold text-red-400';
